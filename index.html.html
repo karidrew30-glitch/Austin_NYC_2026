@@ -1,0 +1,462 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trip Dashboard Deluxe</title>
+<style>
+:root{
+  --bg:#f6f0ea; --card:#ffffff; --ink:#1f2937; --muted:#6b7280; --line:#e8e2db;
+  --a:#9a6643; --b:#244f66; --gold:#d7b16a; --shadow:0 18px 40px rgba(0,0,0,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#f8f4ef,#efe7de);color:var(--ink)}
+a{text-decoration:none}
+.wrap{max-width:980px;margin:0 auto;padding:16px 14px 60px}
+.hero{border-radius:28px;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(247,236,225,.95));box-shadow:var(--shadow);border:1px solid var(--line);margin-bottom:18px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr}
+.hero-copy{padding:24px 20px}
+.hero h1{margin:0 0 10px;font-size:clamp(32px,7vw,54px);line-height:1}
+.hero p{margin:0;color:var(--muted);font-size:16px}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{padding:8px 12px;background:#fff;border:1px solid var(--line);border-radius:999px;font-size:13px;color:#4b5563}
+.hero-media{min-height:280px;background:url('https://images.unsplash.com/photo-1488747279002-c8523379faaa?auto=format&fit=crop&w=1400&q=80') center/cover}
+.day{background:rgba(255,255,255,.82);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);margin:14px 0;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:18px 18px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+.summary-left{display:flex;align-items:center;gap:14px}
+.bubble{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--a),#c48a63);display:grid;place-items:center;color:#fff;font-size:22px;box-shadow:0 8px 20px rgba(154,102,67,.28)}
+.daytitle{font-size:22px;font-weight:800}
+.daysub{font-size:14px;color:var(--muted)}
+.chev{font-size:24px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr;gap:16px;padding:0 16px 18px}
+.event{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card);box-shadow:0 10px 26px rgba(0,0,0,.06)}
+.event .photo{height:180px;background-size:cover;background-position:center}
+.event .body{padding:16px}
+.timepill{display:inline-block;padding:6px 10px;border-radius:999px;background:#f4eee7;color:var(--a);font-weight:700;font-size:12px;margin-bottom:10px}
+.event h3{margin:0 0 6px;font-size:22px;line-height:1.1}
+.addr{color:var(--b);font-size:14px;margin:0 0 8px;font-weight:600}
+.desc{color:#374151;font-size:15px;margin:0 0 12px}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.btn{display:block;text-align:center;padding:12px 10px;border-radius:14px;font-weight:800;font-size:14px}
+.btn-primary{background:linear-gradient(135deg,var(--b),#3e7592);color:#fff}
+.btn-secondary{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn-gold{background:linear-gradient(135deg,#c89e55,var(--gold));color:#fff}
+.note{margin:12px 0 0;padding:12px;border-radius:16px;background:#fbf7f1;border:1px solid #eee2d3;color:#6b4f2f;font-size:14px}
+.stops{margin-top:10px;padding-left:18px}
+.stops li{margin:6px 0}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
+.legend .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 10px 22px rgba(0,0,0,.05)}
+.legend h4{margin:0 0 6px;font-size:14px;color:var(--muted)}
+.legend p{margin:0;font-size:14px}
+.footer{color:var(--muted);font-size:13px;margin-top:12px}
+@media (max-width:760px){
+  .hero-grid{grid-template-columns:1fr}
+  .legend{grid-template-columns:1fr}
+  .actions{grid-template-columns:1fr}
+  .daytitle{font-size:20px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1>Trip Dashboard Deluxe</h1>
+        <p>Choose what you’re joining each day. Open any item for the time, address, description, photos, and live directions from your current location.</p>
+        <div class="tagrow">
+          <span class="tag">Tap any event</span>
+          <span class="tag">Google Maps live ETA</span>
+          <span class="tag">Shareable on phones</span>
+          <span class="tag">Good for group opting-in</span>
+        </div>
+      </div>
+      <div class="hero-media"></div>
+    </div>
+  </section>
+
+  <section class="legend">
+    <div class="card"><h4>How it works</h4><p>Each card is a joinable plan item. Open only what you want to do that day.</p></div>
+    <div class="card"><h4>Leave on time</h4><p>Tap “Leave now in Maps” and Google Maps uses your live location and traffic.</p></div>
+    <div class="card"><h4>Shareability</h4><p>Add this page to your home screen so it feels like a trip app.</p></div>
+  </section>
+
+    <details class="day">
+      <summary>
+        <div class="summary-left">
+          <div class="bubble">✈️</div>
+          <div>
+            <div class="daytitle">May 9</div>
+            <div class="daysub">3 clickable plan items</div>
+          </div>
+        </div>
+        <div class="chev">⌄</div>
+      </summary>
+      <div class="grid">
+    
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">2:50 PM</div>
+            <h3>Arrive in Austin (AUS)</h3>
+            <p class="addr">Austin-Bergstrom International Airport, Austin, TX</p>
+            <p class="desc">Land in Austin, then pick up the rental car and head toward Hotel Viata.</p>
+        <div class="actions"><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=Austin-Bergstrom+International+Airport+Austin+TX" target="_blank" rel="noopener">Airport map</a><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Austin-Bergstrom+International+Airport+Austin+TX&travelmode=driving" target="_blank" rel="noopener">Directions here</a></div></div></article>
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">After landing</div>
+            <h3>Check in at Hotel Viata</h3>
+            <p class="addr">320 S Capital of Texas Hwy, West Lake Hills, TX 78746</p>
+            <p class="desc">Boutique resort-style hotel in the hills west of downtown Austin. Good reset point for the trip.</p>
+        <div class="actions"><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=Hotel+Viata+Austin+TX" target="_blank" rel="noopener">Hotel map</a><a class="btn btn-secondary" href="https://www.google.com/maps/dir/?api=1&destination=Hotel+Viata+Austin+TX&travelmode=driving" target="_blank" rel="noopener">Directions from current location</a></div></div></article>
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">5:00 PM</div>
+            <h3>Dinner at Palermo Pasta House</h3>
+            <p class="addr">685 University Blvd, Round Rock, TX 78665</p>
+            <p class="desc">Group dinner in Round Rock. Easy first-night meal after travel.</p>
+        <div class="actions"><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=Palermo+Pasta+House+Round+Rock+TX" target="_blank" rel="noopener">Restaurant map</a><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Palermo+Pasta+House+Round+Rock+TX&travelmode=driving" target="_blank" rel="noopener">Leave now in Maps</a></div></div></article></div></details>
+    <details class="day">
+      <summary>
+        <div class="summary-left">
+          <div class="bubble">🦇</div>
+          <div>
+            <div class="daytitle">May 10</div>
+            <div class="daysub">4 clickable plan items</div>
+          </div>
+        </div>
+        <div class="chev">⌄</div>
+      </summary>
+      <div class="grid">
+    
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">12:00 PM</div>
+            <h3>Tea Around Town</h3>
+            <p class="addr">Austin, TX</p>
+            <p class="desc">A moving afternoon tea experience that doubles as a sightseeing ride through the city.</p>
+        <div class="actions"><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=Tea+Around+Town+Austin+TX" target="_blank" rel="noopener">Open map</a><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Tea+Around+Town+Austin+TX&travelmode=driving" target="_blank" rel="noopener">Leave now in Maps</a></div></div></article>
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">2:00 PM</div>
+            <h3>Sius Sius Studio Silversmithing Class</h3>
+            <p class="addr">Austin, TX</p>
+            <p class="desc">Hands-on jewelry workshop. Beginner-friendly and you leave with a silver piece you made yourselves.</p>
+        <div class="actions"><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=Sius+Sius+Studio+Austin+TX" target="_blank" rel="noopener">Studio map</a><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Sius+Sius+Studio+Austin+TX&travelmode=driving" target="_blank" rel="noopener">Leave now in Maps</a></div></div></article>
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">7:30 PM</div>
+            <h3>Congress Avenue Bridge Bat Viewing</h3>
+            <p class="addr">Congress Avenue Bridge, Austin, TX</p>
+            <p class="desc">One of Austin’s signature experiences. Best to arrive a little early for a good vantage point.</p>
+        <div class="actions"><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=Statesman+Bat+Observation+Center+Austin+TX" target="_blank" rel="noopener">Best viewing spot</a><a class="btn btn-secondary" href="https://www.google.com/maps/dir/?api=1&destination=Statesman+Bat+Observation+Center+Austin+TX&travelmode=walking" target="_blank" rel="noopener">Walk directions</a><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Statesman+Bat+Observation+Center+Austin+TX&travelmode=driving" target="_blank" rel="noopener">Leave now in Maps</a></div></div></article>
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1516997121675-4c2d1684aa3e?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">Later evening</div>
+            <h3>Tiki Tatsu-Ya</h3>
+            <p class="addr">1300 S Lamar Blvd, Austin, TX 78704</p>
+            <p class="desc">Over-the-top tropical cocktails and immersive decor. Perfect fun-night finish.</p>
+        <div class="actions"><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=Tiki+Tatsu-Ya+Austin+TX" target="_blank" rel="noopener">Restaurant map</a><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Tiki+Tatsu-Ya+Austin+TX&travelmode=driving" target="_blank" rel="noopener">Leave now in Maps</a></div></div></article></div></details>
+    <details class="day">
+      <summary>
+        <div class="summary-left">
+          <div class="bubble">🌉</div>
+          <div>
+            <div class="daytitle">May 11</div>
+            <div class="daysub">4 clickable plan items</div>
+          </div>
+        </div>
+        <div class="chev">⌄</div>
+      </summary>
+      <div class="grid">
+    
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">10:30-ish AM</div>
+            <h3>Brunch at Magnolia Cafe</h3>
+            <p class="addr">1920 S Congress Ave, Austin, TX 78704</p>
+            <p class="desc">Classic Austin brunch stop. Good start for a full SoCo-and-lake day.</p>
+        <div class="actions"><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=Magnolia+Cafe+South+Congress+Austin+TX" target="_blank" rel="noopener">Cafe map</a><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Magnolia+Cafe+South+Congress+Austin+TX&travelmode=driving" target="_blank" rel="noopener">Leave now in Maps</a></div></div></article>
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1531218150217-54595bc2b934?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">Late morning to afternoon</div>
+            <h3>South Congress Walking Itinerary</h3>
+            <p class="addr">South Congress Ave, Austin, TX</p>
+            <p class="desc">Walk the best stretch of SoCo with photo stops, shops, skyline views, and the pedestrian approach to Lady Bird Lake.</p>
+        <div class="note"><strong>Included stops/views:</strong><ul class="stops"><li>Jo’s Coffee mural — classic Austin photo stop</li><li>Allen’s Boots — iconic Texas storefront</li><li>Big Top Candy Shop — colorful old-school candy stop</li><li>Congress Avenue Bridge sidewalk — skyline and water views</li><li>Lady Bird Lake trail edge — calmer lake-level views</li><li>Stevie Ray Vaughan statue — music-history marker</li></ul></div><div class="actions"><a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&origin=Magnolia+Cafe+Austin&destination=Congress+Avenue+Bridge+Austin&travelmode=walking&waypoints=Jo%27s+Coffee+Austin|Allen%27s+Boots+Austin|Big+Top+Candy+Shop+Austin" target="_blank" rel="noopener">Full walking route</a><a class="btn btn-secondary" href="https://www.google.com/maps/dir/?api=1&origin=Congress+Avenue+Bridge+Austin&destination=Congress+Avenue+Bridge+Austin&travelmode=walking&waypoints=Stevie+Ray+Vaughan+Statue+Austin|Ann+and+Roy+Butler+Trail+Austin" target="_blank" rel="noopener">Scenic lake loop</a></div></div></article>
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">6:00 PM</div>
+            <h3>Dinner at Los Palomas</h3>
+            <p class="addr">3201 Bee Caves Rd #122, Austin, TX 78746</p>
+            <p class="desc">Polished Mexican dinner in West Lake. A more relaxed, elegant contrast to the daytime wandering.</p>
+        <div class="actions"><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=Los+Palomas+Austin+TX" target="_blank" rel="noopener">Restaurant map</a><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Los+Palomas+Austin+TX&travelmode=driving" target="_blank" rel="noopener">From current location</a></div></div></article>
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">After dinner</div>
+            <h3>Back to Bat Bridge</h3>
+            <p class="addr">Statesman Bat Observation Center, Austin, TX</p>
+            <p class="desc">Easy post-dinner move back downtown for dusk bat viewing. Best to head out early enough to get there before the main emergence.</p>
+        <div class="actions"><a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&origin=Los+Palomas+Austin&destination=Statesman+Bat+Observation+Center+Austin&travelmode=driving" target="_blank" rel="noopener">Dinner → bats route</a><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Statesman+Bat+Observation+Center+Austin+TX&travelmode=driving" target="_blank" rel="noopener">Leave now in Maps</a></div></div></article></div></details>
+    <details class="day">
+      <summary>
+        <div class="summary-left">
+          <div class="bubble">🧖</div>
+          <div>
+            <div class="daytitle">May 12</div>
+            <div class="daysub">2 clickable plan items</div>
+          </div>
+        </div>
+        <div class="chev">⌄</div>
+      </summary>
+      <div class="grid">
+    
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">11:00 AM</div>
+            <h3>Spa Treatments at Hotel Viata</h3>
+            <p class="addr">Hotel Viata, West Lake Hills, TX</p>
+            <p class="desc">Kari and Elena facial/massage, then a slow resort day.</p>
+        <div class="actions"><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=Hotel+Viata+Austin+TX" target="_blank" rel="noopener">Hotel map</a><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Hotel+Viata+Austin+TX&travelmode=driving" target="_blank" rel="noopener">Directions here</a></div></div></article>
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">12:30 PM</div>
+            <h3>Lunch at Laurel Restaurant</h3>
+            <p class="addr">Hotel Viata, West Lake Hills, TX</p>
+            <p class="desc">Easy on-property lunch so the day stays calm and restorative.</p>
+        <div class="actions"><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=Laurel+Restaurant+Austin+TX" target="_blank" rel="noopener">Restaurant map</a></div></div></article></div></details>
+    <details class="day">
+      <summary>
+        <div class="summary-left">
+          <div class="bubble">🗽</div>
+          <div>
+            <div class="daytitle">May 13</div>
+            <div class="daysub">3 clickable plan items</div>
+          </div>
+        </div>
+        <div class="chev">⌄</div>
+      </summary>
+      <div class="grid">
+    
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">Lunch</div>
+            <h3>Peloncha’s Tacos</h3>
+            <p class="addr">Austin, TX</p>
+            <p class="desc">Taco stop before airport transfer.</p>
+        <div class="actions"><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=Peloncha%27s+Tacos+Austin+TX" target="_blank" rel="noopener">Open map</a><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Peloncha%27s+Tacos+Austin+TX&travelmode=driving" target="_blank" rel="noopener">Leave now in Maps</a></div></div></article>
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">3:55 PM flight</div>
+            <h3>AUS to JFK</h3>
+            <p class="addr">Austin-Bergstrom International Airport</p>
+            <p class="desc">Return the car, clear security, and fly to New York.</p>
+        <div class="actions"><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=Austin-Bergstrom+International+Airport+Austin+TX" target="_blank" rel="noopener">Airport map</a><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Austin-Bergstrom+International+Airport+Austin+TX&travelmode=driving" target="_blank" rel="noopener">Directions here</a></div></div></article>
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1522798514-97ceb8c4f1c8?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">Late evening</div>
+            <h3>Holiday Inn Bronx Zoo Area</h3>
+            <p class="addr">500 Exterior St, Bronx, NY 10451</p>
+            <p class="desc">Uber from JFK to the Bronx hotel and settle in.</p>
+        <div class="actions"><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=Holiday+Inn+Express+Bronx+Zoo+Area" target="_blank" rel="noopener">Hotel map</a><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Holiday+Inn+Express+Bronx+Zoo+Area&travelmode=driving" target="_blank" rel="noopener">Directions here</a></div></div></article></div></details>
+    <details class="day">
+      <summary>
+        <div class="summary-left">
+          <div class="bubble">🍕</div>
+          <div>
+            <div class="daytitle">May 14</div>
+            <div class="daysub">5 clickable plan items</div>
+          </div>
+        </div>
+        <div class="chev">⌄</div>
+      </summary>
+      <div class="grid">
+    
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">Breakfast</div>
+            <h3>Prince Coffee House</h3>
+            <p class="addr">2306 Arthur Ave, Bronx, NY 10458</p>
+            <p class="desc">Fun, Bronx-y breakfast with Little Italy energy before heading downtown.</p>
+        <div class="actions"><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=Prince+Coffee+House+Bronx+NY" target="_blank" rel="noopener">Cafe map</a><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Prince+Coffee+House+Bronx+NY&travelmode=transit" target="_blank" rel="noopener">Leave now in Maps</a></div></div></article>
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1518391846015-55a9cc003b25?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">10:30 AM</div>
+            <h3>9/11 Memorial & Museum</h3>
+            <p class="addr">180 Greenwich St, New York, NY 10007</p>
+            <p class="desc">Start downtown, then flow north and west through the rest of the day without backtracking.</p>
+        <div class="actions"><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=9%2F11+Memorial+%26+Museum" target="_blank" rel="noopener">Museum map</a><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=9%2F11+Memorial+%26+Museum+New+York+NY&travelmode=transit" target="_blank" rel="noopener">Leave now in Maps</a></div></div></article>
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">1:30 PM</div>
+            <h3>L’Industrie Pizzeria with Madi & Andrew</h3>
+            <p class="addr">104 Christopher St, New York, NY 10014</p>
+            <p class="desc">Meet in the West Village for a great slice, then continue into SoHo.</p>
+        <div class="actions"><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=L%27Industrie+Pizzeria+West+Village" target="_blank" rel="noopener">Pizza map</a><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=L%27Industrie+Pizzeria+West+Village&travelmode=walking" target="_blank" rel="noopener">Leave now in Maps</a></div></div></article>
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">Afternoon</div>
+            <h3>SoHo Shopping + Brooklyn Bridge</h3>
+            <p class="addr">SoHo, Manhattan / Brooklyn Bridge, NYC</p>
+            <p class="desc">Shopping in SoHo, then head to the Manhattan-side bridge entrance and walk into Brooklyn before ridesharing to Red Hook.</p>
+        <div class="actions"><a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&origin=Prince+Coffee+House+Bronx&destination=Brooklyn+Crab&travelmode=transit&waypoints=9%2F11+Memorial+Museum|L%27Industrie+Pizzeria+West+Village|SoHo+New+York|Brooklyn+Bridge" target="_blank" rel="noopener">Master route</a><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=SoHo+New+York+NY" target="_blank" rel="noopener">SoHo map</a><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=Brooklyn+Bridge+pedestrian+entrance+Manhattan" target="_blank" rel="noopener">Brooklyn Bridge map</a></div></div></article>
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">6:30 PM</div>
+            <h3>Dinner at Brooklyn Crab</h3>
+            <p class="addr">24 Reed St, Brooklyn, NY 11231</p>
+            <p class="desc">Waterfront Red Hook dinner with harbor views and a Statue of Liberty sightline.</p>
+        <div class="actions"><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=Brooklyn+Crab+Brooklyn+NY" target="_blank" rel="noopener">Restaurant map</a><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Brooklyn+Crab+Brooklyn+NY&travelmode=driving" target="_blank" rel="noopener">Leave now in Maps</a></div></div></article></div></details>
+    <details class="day">
+      <summary>
+        <div class="summary-left">
+          <div class="bubble">🍸</div>
+          <div>
+            <div class="daytitle">May 15</div>
+            <div class="daysub">4 clickable plan items</div>
+          </div>
+        </div>
+        <div class="chev">⌄</div>
+      </summary>
+      <div class="grid">
+    
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">Breakfast</div>
+            <h3>Seis Vecinos</h3>
+            <p class="addr">640 Prospect Ave, Bronx, NY 10455</p>
+            <p class="desc">Neighborhood breakfast start before the family arrival window.</p>
+        <div class="actions"><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=Seis+Vecinos+Bronx+NY" target="_blank" rel="noopener">Cafe map</a><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Seis+Vecinos+Bronx+NY&travelmode=transit" target="_blank" rel="noopener">Leave now in Maps</a></div></div></article>
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">1:00 PM</div>
+            <h3>Encaenia Ceremony</h3>
+            <p class="addr">Fordham University Rose Hill, Bronx, NY</p>
+            <p class="desc">Ceremony celebrating Madi’s award.</p>
+        <div class="actions"><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=Fordham+University+Rose+Hill+Bronx+NY" target="_blank" rel="noopener">Fordham map</a><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Fordham+University+Rose+Hill+Bronx+NY&travelmode=transit" target="_blank" rel="noopener">Leave now in Maps</a></div></div></article>
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1534270804882-6b5048b1c1fc?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">3:00 PM</div>
+            <h3>Chinatown with group</h3>
+            <p class="addr">Chinatown, Manhattan, NY</p>
+            <p class="desc">Group roaming, snacks, and city energy after the ceremony.</p>
+        <div class="actions"><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=Chinatown+Manhattan+NY" target="_blank" rel="noopener">Chinatown map</a><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Chinatown+Manhattan+NY&travelmode=transit" target="_blank" rel="noopener">Leave now in Maps</a></div></div></article>
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1519669556878-63bdad8a1a49?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">7:30 PM</div>
+            <h3>Magic Hour at Moxy Times Square</h3>
+            <p class="addr">485 7th Ave, New York, NY 10018</p>
+            <p class="desc">Mountain Lodge decor, playful rooftop energy, and strong skyline views. A big-night visual highlight.</p>
+        <div class="actions"><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=Magic+Hour+Rooftop+Bar+New+York+NY" target="_blank" rel="noopener">Rooftop map</a><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Magic+Hour+Rooftop+Bar+New+York+NY&travelmode=transit" target="_blank" rel="noopener">Leave now in Maps</a></div></div></article></div></details>
+    <details class="day">
+      <summary>
+        <div class="summary-left">
+          <div class="bubble">🎓</div>
+          <div>
+            <div class="daytitle">May 16</div>
+            <div class="daysub">4 clickable plan items</div>
+          </div>
+        </div>
+        <div class="chev">⌄</div>
+      </summary>
+      <div class="grid">
+    
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">10:00 AM–12:00 PM</div>
+            <h3>Graduation at Fordham Rose Hill</h3>
+            <p class="addr">Fordham University, Bronx, NY</p>
+            <p class="desc">The big day. Plan extra buffer so nobody feels rushed.</p>
+        <div class="actions"><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=Fordham+University+Rose+Hill+Bronx+NY" target="_blank" rel="noopener">Campus map</a><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Fordham+University+Rose+Hill+Bronx+NY&travelmode=transit" target="_blank" rel="noopener">Leave now in Maps</a></div></div></article>
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">1:00 PM onward</div>
+            <h3>Optional City Island escape</h3>
+            <p class="addr">City Island, Bronx, NY</p>
+            <p class="desc">For anyone joining Bayron and Kari: seafood-town, coastal energy, Tony’s Pier, and a surprisingly Cape Cod feeling.</p>
+        <div class="actions"><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=City+Island+Bronx+NY" target="_blank" rel="noopener">City Island map</a><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=City+Island+Bronx+NY&travelmode=driving" target="_blank" rel="noopener">Leave now in Maps</a></div></div></article>
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">7:30 PM</div>
+            <h3>Arthur Ave photos</h3>
+            <p class="addr">Arthur Avenue, Bronx, NY</p>
+            <p class="desc">Golden-hour/early-evening family and graduate photos in Bronx Little Italy.</p>
+        <div class="actions"><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=Arthur+Avenue+Bronx+NY" target="_blank" rel="noopener">Arthur Ave map</a><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Arthur+Avenue+Bronx+NY&travelmode=transit" target="_blank" rel="noopener">Leave now in Maps</a></div></div></article>
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">8:00 PM</div>
+            <h3>Graduation dinner at Enzo’s</h3>
+            <p class="addr">2339 Arthur Ave, Bronx, NY 10458</p>
+            <p class="desc">Celebratory dinner with the full group.</p>
+        <div class="actions"><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=Enzo%27s+of+Arthur+Avenue+Bronx+NY" target="_blank" rel="noopener">Restaurant map</a><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Enzo%27s+of+Arthur+Avenue+Bronx+NY&travelmode=transit" target="_blank" rel="noopener">Leave now in Maps</a></div></div></article></div></details>
+    <details class="day">
+      <summary>
+        <div class="summary-left">
+          <div class="bubble">🛫</div>
+          <div>
+            <div class="daytitle">May 17</div>
+            <div class="daysub">3 clickable plan items</div>
+          </div>
+        </div>
+        <div class="chev">⌄</div>
+      </summary>
+      <div class="grid">
+    
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">3:30 AM</div>
+            <h3>Uber pickup</h3>
+            <p class="addr">Bronx hotel</p>
+            <p class="desc">Very early airport departure setup for Bayron and Kari.</p>
+        <div class="actions"><div class="btn btn-secondary">No route needed</div></div></div></article>
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">6:15 AM</div>
+            <h3>Bayron & Kari — EWR to MSP</h3>
+            <p class="addr">Newark Liberty International Airport</p>
+            <p class="desc">Early Sunday departure out of Newark.</p>
+        <div class="actions"><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=Newark+Liberty+International+Airport" target="_blank" rel="noopener">Airport map</a><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Newark+Liberty+International+Airport&travelmode=driving" target="_blank" rel="noopener">Leave now in Maps</a></div></div></article>
+        <article class="event">
+          <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="body">
+            <div class="timepill">6:20 AM</div>
+            <h3>Megan — JFK to LAX</h3>
+            <p class="addr">John F. Kennedy International Airport</p>
+            <p class="desc">Early Sunday departure out of JFK.</p>
+        <div class="actions"><a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=JFK+Airport" target="_blank" rel="noopener">Airport map</a><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=JFK+Airport+New+York+NY&travelmode=driving" target="_blank" rel="noopener">Leave now in Maps</a></div></div></article></div></details>
+  <div class="footer">Best live departure timing comes from Google Maps after you tap a destination, because it can use each person’s current location and real traffic/transit conditions.</div>
+</div>
+</body>
+</html>
